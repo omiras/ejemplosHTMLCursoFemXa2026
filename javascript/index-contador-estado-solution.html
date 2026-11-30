@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contador de votos · Estado de la aplicación</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 700px; margin: 3rem auto; padding: 0 1rem; text-align: center; color: #243047; }
+    .marcadores { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin: 2rem 0; }
+    .partido { flex: 1 1 220px; padding: 1.5rem; border: 2px solid #dce3ee; border-radius: 16px; }
+    .votos { display: block; font-size: 4rem; font-weight: 800; }
+    button { font: inherit; padding: .8rem 1rem; border: 0; border-radius: 9px; background: #243047; color: white; cursor: pointer; }
+    button:hover { background: #40567e; }
+    #resultado { font-size: 1.5rem; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1>Elecciones de clase</h1>
+  <p>¡Vota por tu partido favorito!</p>
+
+  <div class="marcadores">
+    <section class="partido">
+      <h2>🌹 Partido de las Rosas</h2>
+      <span class="votos" id="votos-rosas">0</span>
+      <button id="votar-rosas" type="button">🌹 Votar a las Rosas</button>
+    </section>
+    <section class="partido">
+      <h2>🐦‍⬛ Partido de los Pájaros</h2>
+      <span class="votos" id="votos-pajaros">0</span>
+      <button id="votar-pajaros" type="button">🐦‍⬛ Votar a los Pájaros</button>
+    </section>
+  </div>
+
+  <p id="resultado" role="status" aria-live="polite">Los partidos van empatados.</p>
+  <p id="total">Total de votos: 0</p>
+
+  <script>
+    // 1. Estado: dos variables numéricas independientes.
+    let votosRosas = 0;
+    let votosPajaros = 0;
+
+    // 2. Recuperar los nodos del DOM que vamos a usar.
+    const marcadorRosas = document.querySelector('#votos-rosas');
+    const marcadorPajaros = document.querySelector('#votos-pajaros');
+    const resultado = document.querySelector('#resultado');
+    const total = document.querySelector('#total');
+    const botonRosas = document.querySelector('#votar-rosas');
+    const botonPajaros = document.querySelector('#votar-pajaros');
+
+    // 3. Calcular datos derivados y actualizar la interfaz desde el estado.
+    function actualizarInterfaz() {
+      const totalVotos = votosRosas + votosPajaros;
+      let mensaje = 'Los partidos van empatados.';
+
+      if (votosRosas > votosPajaros) {
+        mensaje = 'Va ganando el Partido de las Rosas 🌹';
+      } else if (votosPajaros > votosRosas) {
+        mensaje = 'Va ganando el Partido de los Pájaros 🐦‍⬛';
+      }
+
+      marcadorRosas.textContent = votosRosas;
+      marcadorPajaros.textContent = votosPajaros;
+      resultado.textContent = mensaje;
+      total.textContent = `Total de votos: ${totalVotos}`;
+    }
+
+    // 4. Cada evento cambia el estado y vuelve a pintar la interfaz.
+    botonRosas.addEventListener('click', function () {
+      votosRosas++;
+      actualizarInterfaz();
+    });
+
+    botonPajaros.addEventListener('click', function () {
+      votosPajaros++;
+      actualizarInterfaz();
+    });
+
+    actualizarInterfaz();
+  </script>
+</body>
+</html>
+
+
+

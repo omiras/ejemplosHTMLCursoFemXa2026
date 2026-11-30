@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contador de votos · Estado de la aplicación</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 700px;
+      margin: 3rem auto;
+      padding: 0 1rem;
+      text-align: center;
+      color: #243047;
+    }
+
+    .marcadores {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 2rem 0;
+    }
+
+    .partido {
+      flex: 1 1 220px;
+      padding: 1.5rem;
+      border: 2px solid #dce3ee;
+      border-radius: 16px;
+    }
+
+    .votos {
+      display: block;
+      font-size: 4rem;
+      font-weight: 800;
+    }
+
+    button {
+      font: inherit;
+      padding: .8rem 1rem;
+      border: 0;
+      border-radius: 9px;
+      background: #243047;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #40567e;
+    }
+
+    #resultado {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Elecciones de clase</h1>
+  <p>Sondeo de votos. Hemos creado una app para que estan en la mesa electoral cuenten los votos</p>
+
+  <div class="marcadores">
+    <section class="partido">
+      <h2>🌹 Partido de las Rosas</h2>
+      <span class="votos" id="votos-rosas">0</span>
+      <button id="votar-rosas" type="button">🌹 Votar a las Rosas</button>
+    </section>
+    <section class="partido">
+      <h2>🐦‍⬛ Partido de los Pájaros</h2>
+      <span class="votos" id="votos-pajaros">0</span>
+      <button id="votar-pajaros" type="button">🐦‍⬛ Votar a los Pájaros</button>
+    </section>
+  </div>
+
+  <p id="resultado" role="status" aria-live="polite">Los partidos van empatados.</p>
+  <p>Total de votos: <span id="total-votos">0</span></p>
+
+  <script>
+    // Paso 1. Determinar las variables que debemos mantener su estado
+    let votosRosas = 0;
+    let votosPajaros = 0;
+
+    // ¿Necesitariamos una variable para saber quien va ganando?
+    // Otra que cuente el total de votos
+
+    // Paso 2. Recuperar todos los objetos del DOM que debemos actualizar o permitir que el usuario itneraccione
+    const marcadorRosas = document.querySelector("#votos-rosas");
+    const btnVotarRosas = document.querySelector("#votar-rosas");
+    const marcadorPajaros = document.querySelector("#votos-pajaros");
+    const btnVotarPajaros = document.querySelector("#votar-pajaros");
+    const mensajeResultado = document.querySelector("#resultado");
+    const marcadorTotal = document.querySelector("#total-votos");
+
+    // Paso 3. Capturar el evento 'click' para el boton de votar a las rosas
+    btnVotarRosas.addEventListener("click", incrementarMarcadorRosas);
+
+    function incrementarMarcadorRosas() {
+      // Paso 4. Actualizar la variable de estado
+      console.log("Incremento votos rosas");
+      votosRosas = votosRosas + 1;
+
+      // Paso 5. Tenemos que actualizar el DOM (intefaz del usuario) para plasmar el neuvo estado de la aplicaicón en su pantalla
+      marcadorRosas.textContent = votosRosas;
+      marcadorTotal.textContent = votosRosas + votosPajaros;
+
+      if (votosRosas > votosPajaros) {
+        mensajeResultado.textContent = "Va gananando: 🌹 Partido de las Rosas";
+      } else if (votosPajaros > votosRosas) {
+        mensajeResultado.textContent = "Va gananando: 🐦‍⬛ Votar a los Pájaros";
+      } else {
+        mensajeResultado.textContent = "Los partidos van empatados.";
+      }
+
+    }
+
+    btnVotarPajaros.addEventListener("click", incrementarMarcadorPajaros);
+
+    function incrementarMarcadorPajaros() {
+      // Paso 4. Actualizar la variable de estado
+      votosPajaros++;
+
+      // Paso 5. Tenemos que actualizar el DOM (intefaz del usuario) para plasmar el neuvo estado de la aplicaicón en su pantalla
+      marcadorPajaros.textContent = votosPajaros;
+      marcadorTotal.textContent = votosRosas + votosPajaros;
+
+      if (votosRosas > votosPajaros) {
+        mensajeResultado.textContent = "Va gananando: 🌹 Partido de las Rosas";
+      } else if (votosPajaros > votosRosas) {
+        mensajeResultado.textContent = "Va gananando: 🐦‍⬛ Votar a los Pájaros";
+      } else {
+        mensajeResultado.textContent = "Los partidos van empatados.";
+      }
+
+    }
+
+  </script>
+</body>
+
+</html>
