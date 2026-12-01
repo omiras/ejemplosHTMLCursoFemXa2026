@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscripción a un taller</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 48px 16px;
+            font-family: system-ui, sans-serif;
+            background: #edf4f1;
+            color: #16352c;
+        }
+
+        main {
+            max-width: 440px;
+            margin: auto;
+            padding: 28px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px #16352c14;
+        }
+
+        h1 {
+            margin: 0 0 24px;
+            font-size: 1.65rem;
+        }
+
+        form {
+            display: grid;
+            gap: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #6f837b;
+            border-radius: 8px;
+            font: inherit;
+        }
+
+        button {
+            border-color: #145d49;
+            background: #145d49;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background: #104737;
+        }
+
+        #confirmacion {
+            margin: 16px 0 0;
+            font-weight: 600;
+        }
+
+        #confirmacion:empty {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Inscripción a un taller</h1>
+
+        <form id="formulario">
+            <div>
+                <label for="nombre">Tu nombre</label>
+                <input type="text" id="nombre" name="nombre" required>
+            </div>
+
+            <div>
+                <label for="taller">Taller</label>
+                <select id="taller" name="taller" required>
+                    <option value="">Elige un taller</option>
+                    <option value="HTML y CSS">HTML y CSS</option>
+                    <option value="JavaScript">JavaScript</option>
+                </select>
+            </div>
+
+            <button type="submit">Confirmar inscripción</button>
+        </form>
+
+        <p id="confirmacion" role="status"></p>
+    </main>
+
+    <script>
+        const formulario = document.querySelector("#formulario");
+        const nombre = document.querySelector("#nombre");
+        const taller = document.querySelector("#taller");
+        const confirmacion = document.querySelector("#confirmacion");
+
+        formulario.addEventListener("submit", function (event) {
+            // Cancelamos el envío para mostrar el resultado en esta página.
+            event.preventDefault();
+
+            confirmacion.textContent =
+                `¡Gracias, ${nombre.value}! Has elegido el taller de ${taller.value}.`;
+        });
+    </script>
+</body>
+</html>

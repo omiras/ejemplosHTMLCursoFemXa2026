@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de IVA</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 48px 16px;
+            background: #edf4f1;
+            color: #16352c;
+            font-family: system-ui, sans-serif;
+        }
+
+        main {
+            max-width: 440px;
+            margin: auto;
+            padding: 28px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px #16352c14;
+        }
+
+        h1 {
+            margin: 0 0 24px;
+            font-size: 1.65rem;
+        }
+
+        form {
+            display: grid;
+            gap: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #6f837b;
+            border-radius: 8px;
+            font: inherit;
+        }
+
+        button {
+            border-color: #145d49;
+            background: #145d49;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        #resultado p {
+            margin: 12px 0 0;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Calculadora de IVA</h1>
+
+        <form id="formulario">
+            <div>
+                <label for="importe">Precio sin IVA (€)</label>
+                <input id="importe" type="number" min="0" step="0.01" required>
+            </div>
+
+            <div>
+                <label for="tipo-iva">Tipo de IVA</label>
+                <select id="tipo-iva" required>
+                    <option value="">Elige un tipo de IVA</option>
+                    <option value="21">21 % · General</option>
+                    <option value="10">10 % · Reducido</option>
+                    <option value="4">4 % · Superreducido</option>
+                    <option value="0">0 % · Determinadas operaciones</option>
+                </select>
+            </div>
+
+            <button type="submit">Calcular</button>
+        </form>
+
+        <div id="resultado" role="status">
+            <p>Cuota de IVA: <strong id="cuota">—</strong></p>
+            <p>Total con IVA: <strong id="total">—</strong></p>
+        </div>
+    </main>
+
+    <script>
+        const formulario = document.querySelector("#formulario");
+        const importe = document.querySelector("#importe");
+        const tipoIva = document.querySelector("#tipo-iva");
+        const cuota = document.querySelector("#cuota");
+        const total = document.querySelector("#total");
+
+        formulario.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            // .value devuelve texto, así que lo convertimos a número.
+            const precio = Number(importe.value);
+            const porcentaje = Number(tipoIva.value);
+            const importeIva = Math.round(precio * porcentaje) / 100;
+            const precioFinal = precio + importeIva;
+
+            cuota.textContent = importeIva.toFixed(2) + " €";
+            total.textContent = precioFinal.toFixed(2) + " €";
+        });
+    </script>
+</body>
+</html>
