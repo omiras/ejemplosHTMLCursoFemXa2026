@@ -94,24 +94,24 @@
     </main>
 
     <script>
-        const formulario = document.querySelector("#formulario");
-        const importe = document.querySelector("#importe");
-        const tipoIva = document.querySelector("#tipo-iva");
-        const cuota = document.querySelector("#cuota");
-        const total = document.querySelector("#total");
+        // const formulario = document.querySelector("#formulario");
+        // const importe = document.querySelector("#importe");
+        // const tipoIva = document.querySelector("#tipo-iva");
+        // const cuota = document.querySelector("#cuota");
+        // const total = document.querySelector("#total");
 
-        formulario.addEventListener("submit", function (event) {
-            event.preventDefault();
+        // formulario.addEventListener("submit", function (event) {
+        //     event.preventDefault();
 
-            // .value devuelve texto, así que lo convertimos a número.
-            const precio = Number(importe.value);
-            const porcentaje = Number(tipoIva.value);
-            const importeIva = Math.round(precio * porcentaje) / 100;
-            const precioFinal = precio + importeIva;
+        //     // .value devuelve texto, así que lo convertimos a número.
+        //     const precio = Number(importe.value);
+        //     const porcentaje = Number(tipoIva.value);
+        //     const importeIva = Math.round(precio * porcentaje) / 100;
+        //     const precioFinal = precio + importeIva;
 
-            cuota.textContent = importeIva.toFixed(2) + " €";
-            total.textContent = precioFinal.toFixed(2) + " €";
-        });
+        //     cuota.textContent = importeIva.toFixed(2) + " €";
+        //     total.textContent = precioFinal.toFixed(2) + " €";
+        // });
     </script>
 </body>
 </html>
