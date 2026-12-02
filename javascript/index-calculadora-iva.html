@@ -94,11 +94,24 @@
     </main>
 
     <script>
-        // const formulario = document.querySelector("#formulario");
-        // const importe = document.querySelector("#importe");
-        // const tipoIva = document.querySelector("#tipo-iva");
-        // const cuota = document.querySelector("#cuota");
-        // const total = document.querySelector("#total");
+        const formulario = document.querySelector("#formulario");
+        const importe = document.querySelector("#importe");
+        const tipoIva = document.querySelector("#tipo-iva");
+        const cuota = document.querySelector("#cuota");
+        const total = document.querySelector("#total");
+
+        formulario.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            // Coger el precio, ver que % de IVA hay que aplicar, y hacer un cálculo
+            const precio = Number(importe.value);
+            const porcentaje = Number(tipoIva.value);        
+            const importeIva = Math.round(precio * porcentaje) / 100;
+            const precioFinal = precio + importeIva;
+
+            cuota.textContent = importeIva.toFixed(2) + " €";
+            total.textContent = precioFinal.toFixed(2) + " €";
+        })
 
         // formulario.addEventListener("submit", function (event) {
         //     event.preventDefault();

@@ -79,15 +79,15 @@
         <form id="formulario">
             <div>
                 <label for="nombre">Tu nombre</label>
-                <input type="text" id="nombre" name="nombre" required>
+                <input type="text" id="nombre" name="nombre" required maxlength="50" value="" placeholder="Tu">
             </div>
 
             <div>
                 <label for="taller">Taller</label>
                 <select id="taller" name="taller" required>
                     <option value="">Elige un taller</option>
-                    <option value="HTML y CSS">HTML y CSS</option>
-                    <option value="JavaScript">JavaScript</option>
+                    <option value="HTML y CSS">Prefiero el talle de HTML y CSS</option>
+                    <option value="JavaScript">Voy flojo en JavaScript, prefiero este.</option>
                 </select>
             </div>
 
@@ -98,10 +98,26 @@
     </main>
 
     <script>
-        // const formulario = document.querySelector("#formulario");
-        // const nombre = document.querySelector("#nombre");
-        // const taller = document.querySelector("#taller");
-        // const confirmacion = document.querySelector("#confirmacion");
+
+        // Paso: Recuperar todos los elementos del DOM con los que vamos a interactuar
+
+        const formulario = document.querySelector("#formulario");
+        const nombre = document.querySelector("#nombre");
+        const taller = document.querySelector("#taller");
+        const confirmacion = document.querySelector("#confirmacion");
+
+        /* Capturar el evento 'submit' cuando el usuario hace click en el botón de enviar formulario (o de calcular, inscribirse, etc) */
+
+        formulario.addEventListener("submit", confirmarInscripcion);
+
+        function confirmarInscripcion(event) {
+            // Cancela el envío del formulario a la URL del atributo "action"
+
+            event.preventDefault();
+            console.log("Esto funciona.");
+            confirmacion.textContent = `¡Gracias ${nombre.value} por inscribirte al curso de ${taller.value}`;
+            confirmacion.textContent = "¡Gracias " + nombre.value + " por inscribirte al curso de " + taller.value;
+        }
 
         // formulario.addEventListener("submit", function (event) {
         //     // Cancelamos el envío para mostrar el resultado en esta página.

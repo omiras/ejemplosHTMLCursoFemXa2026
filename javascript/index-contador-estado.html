@@ -96,7 +96,10 @@
     // Paso 3. Capturar el evento 'click' para el boton de votar a las rosas
     btnVotarRosas.addEventListener("click", incrementarMarcadorRosas);
 
-    function incrementarMarcadorRosas() {
+    function incrementarMarcadorRosas(event) {
+
+      console.log(event);
+
       // Paso 4. Actualizar la variable de estado
       console.log("Incremento votos rosas");
       votosRosas = votosRosas + 1;
