@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    function calcularIva(precio) {
+
+        // Que me devolvieras el iva calculado y el precio total con iva 
+        return {
+            ivaCalculado: precio*0.21,
+            precioConIva: precio*0.21 + precio
+        }
+    }
+
+    const precioPan = calcularIva(1);
+    console.log(precioPan);
+
+
+
+    </script>
+</body>
+</html>
