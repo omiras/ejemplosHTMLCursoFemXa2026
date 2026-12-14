@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos en columna y fila</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px;
+            background-color: #f4f6fb;
+            color: #243047;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            margin-top: 0;
+        }
+
+        .productos {
+            /* Por defecto no usamos flex: los article quedan uno debajo de otro. */
+            max-width: 500px;
+        }
+
+        .producto {
+            width: 100%;
+            margin-bottom: 16px;
+            padding: 20px;
+            border: 1px solid #d8ddea;
+            border-radius: 10px;
+            background-color: white;
+        }
+
+        .producto h2 {
+            margin-top: 0;
+        }
+
+        .producto img {
+            display: block;
+            width: 100%;
+            height: 180px;
+            margin-bottom: 16px;
+            border-radius: 6px;
+            object-fit: cover;
+        }
+
+        .precio {
+            color: #3156d3;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        /*
+            A partir de 768px ponemos los productos en fila.
+            Ahora sí usamos flex para alinearlos.
+        */
+
+        @media (min-width: 768px) {
+            .productos {
+                display: flex;
+                gap: 1rem;
+                max-width: 900px;
+                margin: 0 auto;
+            }
+            
+        }
+
+        /* @media (min-width: 768px) {
+            .productos {
+                display: flex;
+                gap: 20px;
+            }
+
+        } */
+    </style>
+</head>
+
+<body>
+    <h1>Nuestros productos</h1>
+
+    <main class="productos">
+        <article class="producto">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/0a/QWERTY_keyboard.jpg"
+                alt="Teclado QWERTY">
+            <h2>Teclado</h2>
+            <p>Compacto y silencioso.</p>
+            <p class="precio">35 €</p>
+        </article>
+
+        <article class="producto">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Wikipedian_Optical_Mouse.png"
+                alt="Ratón óptico para ordenador">
+            <h2>Ratón</h2>
+            <p>Ergonómico y preciso.</p>
+            <p class="precio">22 €</p>
+        </article>
+
+        <article class="producto">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/7f/Webcam_on_computer_screen.jpg"
+                alt="Webcam colocada sobre la pantalla de un ordenador">
+            <h2>Webcam</h2>
+            <p>Imagen nítida en reuniones.</p>
+            <p class="precio">48 €</p>
+        </article>
+    </main>
+</body>
+
+</html>
