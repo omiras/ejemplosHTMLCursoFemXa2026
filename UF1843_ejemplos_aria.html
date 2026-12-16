@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ejemplos de ARIA | UF1843</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #edf4f2; color: #172e2c; font: 1rem/1.6 system-ui, sans-serif; }
+    header { background: #103c37; color: white; }
+    header div, main { width: min(58rem, calc(100% - 2rem)); margin-inline: auto; }
+    header div { padding-block: 2rem; }
+    h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin: .25em 0; }
+    main { padding-block: 1rem 2rem; }
+    section { background: white; border: 1px solid #bfd2ce; border-radius: .8rem; margin-block: 1rem; padding: clamp(1rem, 3vw, 1.6rem); }
+    h2 { margin: 0; line-height: 1.25; }
+    .atributos { color: #17554d; font-weight: 700; }
+    .demo { background: #edf6f3; padding: 1rem; border-radius: .5rem; margin-bottom: 1rem; }
+    .demo p:last-child { margin-bottom: 0; }
+    button, input[type="email"] { font: inherit; border: 2px solid #17554d; border-radius: .4rem; padding: .5rem .75rem; min-height: 44px; }
+    button { background: white; color: #153f39; cursor: pointer; }
+    button[aria-pressed="true"] { background: #17554d; color: white; }
+    input[type="email"] { display: block; width: min(100%, 22rem); }
+    a { color: #07564b; }
+    nav a { display: inline-block; margin-right: .9rem; }
+    nav a[aria-current="page"] { font-weight: 750; text-decoration-thickness: .2em; }
+    :focus-visible { outline: 3px solid #7820a0; outline-offset: 4px; }
+    summary { cursor: pointer; font-weight: 650; }
+    pre { background: #172e2c; color: #f3fbf9; padding: 1rem; border-radius: .5rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .grande { font-size: 1.35rem; }
+  </style>
+</head>
+<body>
+  <header id="inicio">
+    <div>
+      <p>UF1843 · Accesibilidad web</p>
+      <h1>Ejemplos de atributos ARIA</h1>
+      <p>Prueba los controles y abre el código HTML de cada ejemplo.</p>
+    </div>
+  </header>
+  <main>
+    <section>
+      <h2>Cómo probarlos</h2>
+      <ol>
+        <li>Deja el ratón a un lado. Usa <kbd>Tab</kbd> y <kbd>Mayús</kbd> + <kbd>Tab</kbd> para moverte. Activa los botones con <kbd>Enter</kbd> o <kbd>Espacio</kbd>.</li>
+        <li>En Chrome, selecciona un elemento en DevTools y abre la pestaña <strong>Accesibilidad</strong>. Comprueba su nombre, descripción o estado.</li>
+        <li>Con un lector de pantalla, prueba el campo de correo y el aviso de tareas.</li>
+      </ol>
+      <p>Usa primero elementos HTML nativos, como <code>&lt;button&gt;</code> y <code>&lt;label&gt;</code>. ARIA añade información para las tecnologías de asistencia. HTML y JavaScript proporcionan el comportamiento de estas demos.</p>
+    </section>
+    <section id="ejemplo-1">
+      <h2>Nombre de un botón</h2>
+      <p class="atributos"><code>aria-label, aria-hidden</code></p>
+      <p>El botón se llama «Imprimir» en el árbol de accesibilidad. El icono decorativo sigue visible.</p>
+      <div class="demo">
+        <button id="imprimir" type="button" aria-label="Imprimir">
+          <span aria-hidden="true">🖨️</span>
+        </button>
+      </div>
+      <details>
+        <summary>Ver HTML del ejemplo</summary>
+        <pre><code>&lt;button id="imprimir" type="button" aria-label="Imprimir"&gt;
+  &lt;span aria-hidden="true"&gt;🖨️&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+      </details>
+    </section>
+    <section id="ejemplo-2">
+      <h2>Nombre tomado de un texto visible</h2>
+      <p class="atributos"><code>aria-labelledby</code></p>
+      <p>El grupo de opciones toma su nombre del texto «Formato de entrega».</p>
+      <div class="demo">
+        <p id="formato">Formato de entrega</p>
+        <div role="group" aria-labelledby="formato">
+          <label><input type="radio" name="archivo" checked> PDF</label>
+          <label><input type="radio" name="archivo"> HTML</label>
+        </div>
+      </div>
+      <details>
+        <summary>Ver HTML del ejemplo</summary>
+        <pre><code>&lt;p id="formato"&gt;Formato de entrega&lt;/p&gt;
+&lt;div role="group" aria-labelledby="formato"&gt;
+  &lt;label&gt;&lt;input type="radio" name="archivo" checked&gt; PDF&lt;/label&gt;
+  &lt;label&gt;&lt;input type="radio" name="archivo"&gt; HTML&lt;/label&gt;
+&lt;/div&gt;</code></pre>
+      </details>
+    </section>
+    <section id="ejemplo-3">
+      <h2>Ayuda de un campo</h2>
+      <p class="atributos"><code>aria-describedby</code></p>
+      <p>La etiqueta da nombre al campo. El párrafo asociado aporta una descripción adicional.</p>
+      <div class="demo">
+        <label for="correo">Correo electrónico</label>
+        <input id="correo" type="email" aria-describedby="ayuda">
+        <p id="ayuda">Usa el correo con el que te matriculaste.</p>
+      </div>
+      <details>
+        <summary>Ver HTML del ejemplo</summary>
+        <pre><code>&lt;label for="correo"&gt;Correo electrónico&lt;/label&gt;
+&lt;input id="correo" type="email" aria-describedby="ayuda"&gt;
+&lt;p id="ayuda"&gt;Usa el correo con el que te matriculaste.&lt;/p&gt;</code></pre>
+      </details>
+    </section>
+    <section id="ejemplo-4">
+      <h2>Panel desplegable</h2>
+      <p class="atributos"><code>aria-expanded, aria-controls</code></p>
+      <p>El botón comunica si el panel está abierto y lo relaciona con su identificador. JavaScript sincroniza el estado con la visibilidad.</p>
+      <div class="demo">
+        <button id="alternar" type="button"
+                aria-expanded="false" aria-controls="horario">
+          Horario de tutorías
+        </button>
+        <p id="horario" hidden>Jueves de 13:30 a 14:30.</p>
+      </div>
+      <details>
+        <summary>Ver HTML del ejemplo</summary>
+        <pre><code>&lt;button id="alternar" type="button"
+        aria-expanded="false" aria-controls="horario"&gt;
+  Horario de tutorías
+&lt;/button&gt;
+&lt;p id="horario" hidden&gt;Jueves de 13:30 a 14:30.&lt;/p&gt;</code></pre>
+      </details>
+    </section>
+    <section id="ejemplo-5">
+      <h2>Botón de dos estados</h2>
+      <p class="atributos"><code>aria-pressed</code></p>
+      <p>Activa el modo lectura y comprueba cómo cambia el estado del botón. Su nombre se mantiene.</p>
+      <div class="demo">
+        <button id="lectura" type="button" aria-pressed="false">
+          Modo lectura
+        </button>
+        <p id="muestra">Este texto cambia de tamaño.</p>
+      </div>
+      <details>
+        <summary>Ver HTML del ejemplo</summary>
+        <pre><code>&lt;button id="lectura" type="button" aria-pressed="false"&gt;
+  Modo lectura
+&lt;/button&gt;
+&lt;p id="muestra"&gt;Este texto cambia de tamaño.&lt;/p&gt;</code></pre>
+      </details>
+    </section>
+    <section id="ejemplo-6">
+      <h2>Aviso dinámico</h2>
+      <p class="atributos"><code>aria-live, aria-atomic</code></p>
+      <p>Al añadir una tarea, el lector de pantalla puede anunciar el mensaje completo en una pausa. El foco sigue en el botón.</p>
+      <div class="demo">
+        <button id="anadir" type="button">Añadir tarea</button>
+        <p id="aviso" aria-live="polite" aria-atomic="true">
+          Tareas añadidas: 0.
+        </p>
+      </div>
+      <details>
+        <summary>Ver HTML del ejemplo</summary>
+        <pre><code>&lt;button id="anadir" type="button"&gt;Añadir tarea&lt;/button&gt;
+&lt;p id="aviso" aria-live="polite" aria-atomic="true"&gt;
+  Tareas añadidas: 0.
+&lt;/p&gt;</code></pre>
+      </details>
+    </section>
+    <section id="ejemplo-7">
+      <h2>Página actual</h2>
+      <p class="atributos"><code>aria-current</code></p>
+      <p>El segundo enlace se identifica como la página actual en esta navegación de ejemplo.</p>
+      <div class="demo">
+        <nav aria-label="Ejemplo de navegación">
+          <a href="#inicio">Inicio</a>
+          <a href="#ejemplo-7" aria-current="page">Accesibilidad</a>
+        </nav>
+      </div>
+      <details>
+        <summary>Ver HTML del ejemplo</summary>
+        <pre><code>&lt;nav aria-label="Ejemplo de navegación"&gt;
+  &lt;a href="#inicio"&gt;Inicio&lt;/a&gt;
+  &lt;a href="#ejemplo-7" aria-current="page"&gt;Accesibilidad&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+      </details>
+    </section>
+    <section>
+      <details>
+        <summary>Ver JavaScript de las demos</summary>
+        <pre><code>document.getElementById("imprimir").addEventListener("click", function () {
+  window.print();
+});
+
+let alternar = document.getElementById("alternar");
+let horario = document.getElementById("horario");
+alternar.addEventListener("click", function () {
+  let abrir = horario.hidden;
+  horario.hidden = !abrir;
+  alternar.setAttribute("aria-expanded", abrir);
+});
+
+let lectura = document.getElementById("lectura");
+let muestra = document.getElementById("muestra");
+lectura.addEventListener("click", function () {
+  let activo = lectura.getAttribute("aria-pressed") === "false";
+  lectura.setAttribute("aria-pressed", activo);
+  muestra.classList.toggle("grande", activo);
+});
+
+let tareas = 0;
+let aviso = document.getElementById("aviso");
+document.getElementById("anadir").addEventListener("click", function () {
+  tareas++;
+  aviso.textContent = "Tareas añadidas: " + tareas + ".";
+});</code></pre>
+      </details>
+      <p><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes">Referencia de atributos ARIA en MDN</a></p>
+    </section>
+  </main>
+  <script>
+    document.getElementById("imprimir").addEventListener("click", function () {
+      window.print();
+    });
+
+    let alternar = document.getElementById("alternar");
+    let horario = document.getElementById("horario");
+    alternar.addEventListener("click", function () {
+      let abrir = horario.hidden;
+      horario.hidden = !abrir;
+      alternar.setAttribute("aria-expanded", abrir);
+    });
+
+    let lectura = document.getElementById("lectura");
+    let muestra = document.getElementById("muestra");
+    lectura.addEventListener("click", function () {
+      let activo = lectura.getAttribute("aria-pressed") === "false";
+      lectura.setAttribute("aria-pressed", activo);
+      muestra.classList.toggle("grande", activo);
+    });
+
+    let tareas = 0;
+    let aviso = document.getElementById("aviso");
+    document.getElementById("anadir").addEventListener("click", function () {
+      tareas++;
+      aviso.textContent = "Tareas añadidas: " + tareas + ".";
+    });
+  </script>
+</body>
+</html>
